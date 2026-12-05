@@ -1,0 +1,6 @@
+{
+  "name": "Litzee AI",
+  "description": "Create your own living AI personas and original characters, and interact with them in real time with voice, personality, and persistent memory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
