@@ -10,10 +10,10 @@ interface PillarItem {
 const PILLARS: PillarItem[] = [
   {
     id: 1,
-    title: '01 / VOICE & PERSONALITY SCULPTING',
+    title: '01 / PERSONALITY & TEXTING STYLE',
     description:
-      'Define speech cadence, emotional nuance, flaws, humor, and vocal warmth so every line sounds unmistakably theirs.',
-    geometryLabel: 'Harmonic Voice Shell',
+      'Shape how they text, joke, pause, and react—giving your character an unmistakable tone and emotional nuance.',
+    geometryLabel: 'Harmonic Persona Shell',
   },
   {
     id: 2,

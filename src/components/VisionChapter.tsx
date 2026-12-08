@@ -39,10 +39,10 @@ export function VisionChapter() {
           className="font-serif font-normal text-[#F7F4EF] leading-[1.16] tracking-[-0.01em] [text-wrap:balance] drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]"
           style={{ fontSize: 'clamp(1.9rem, 4.1vw, 3.55rem)' }}
         >
-          “The worlds you imagine should never stay locked inside your head. When an AI character
-          can listen, remember, and answer in their own{' '}
-          <span className="italic text-[#FFC68A]">living voice</span>, a story stops being
-          something you read—and becomes somewhere you belong.”
+          “The characters you imagine should never stay silent on paper. When an AI persona can
+          listen, remember, and text back with{' '}
+          <span className="italic text-[#FFC68A]">genuine presence</span>, a story stops being
+          something you read—and becomes someone you talk to.”
         </blockquote>
 
         <div className="mt-12 flex items-center justify-center gap-4 font-mono text-[11px] tracking-[0.22em] text-[#D1C9BF]">

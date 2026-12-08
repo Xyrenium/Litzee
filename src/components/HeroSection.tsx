@@ -15,13 +15,13 @@ export function HeroSection() {
       aria-label="Introduction"
       className="relative min-h-screen flex flex-col items-center justify-center px-6 md:px-12 pt-24 pb-16 text-center"
     >
-      {/* Subtle dark radial readability scrim so bright 3D particles never wash out typography */}
+      {/* Subtle dark radial readability scrim so bright 3D particles never wash out typography without obscuring the central brain circuit */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 68% 52% at 50% 48%, rgba(5, 5, 5, 0.72) 0%, rgba(5, 5, 5, 0.28) 65%, transparent 100%)',
+            'radial-gradient(ellipse 68% 52% at 50% 48%, rgba(5, 5, 5, 0.42) 0%, rgba(5, 5, 5, 0.2) 65%, transparent 100%)',
         }}
       />
 
@@ -52,8 +52,8 @@ export function HeroSection() {
           transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1], delay: 0.45 }}
           className="mt-8 max-w-xl mx-auto font-sans text-base md:text-lg text-[#E6E0D8] leading-[1.7] tracking-[0.01em] drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)]"
         >
-          Sculpt original AI characters—each with their own voice, temperament, and evolving
-          memory—and experience unscripted roleplay that feels unmistakably alive.
+          Create original AI personas—complete with their own personality, texting style, and
+          evolving memory—and chat with them like someone who truly knows you.
         </motion.p>
       </div>
 

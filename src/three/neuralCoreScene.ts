@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { createBrainCircuitCore } from './brainCircuitBuilder';
 
 export interface NeuralCoreController {
   setScrollProgress: (progress: number) => void;
@@ -307,10 +308,10 @@ export function createNeuralCoreScene(
     seeds[i] = s1;
     scales[i] = s2;
 
-    // State 0: Organic floating dust cloud
+    // State 0: Organic floating dust cloud cradling the central brain circuit
     const u = s1 * 2 - 1;
     const theta = s2 * Math.PI * 2;
-    const rBase = 1.4 + Math.pow(s3, 0.55) * 3.4;
+    const rBase = 1.95 + Math.pow(s3, 0.6) * 3.05;
     const sinPhi = Math.sqrt(Math.max(0, 1 - u * u));
     posCloud[i3] = rBase * sinPhi * Math.cos(theta);
     posCloud[i3 + 1] = rBase * u * 0.9;
@@ -556,6 +557,16 @@ export function createNeuralCoreScene(
   const coreGlowMesh = new THREE.Mesh(coreGlowGeo, coreGlowMat);
   scene.add(coreGlowMesh);
 
+  // =========================================================================
+  // 3b. Central 3D Holographic Brain Circuit inside the Atom Rings
+  // =========================================================================
+  const brainCircuit = createBrainCircuitCore(
+    renderer.capabilities.getMaxAnisotropy(),
+    prefersReducedMotion
+  );
+  coreGroup.add(brainCircuit.group);
+  scene.add(brainCircuit.holoMesh);
+
   if (!isSoftwareGl) {
     renderer.compile(scene, camera);
   }
@@ -693,6 +704,9 @@ export function createNeuralCoreScene(
     coreGlowMat.uniforms.uTime.value = elapsed;
     coreGlowMesh.quaternion.copy(camera.quaternion);
 
+    const activePillarWeight = Math.max(wAcoustic, wGraph, wPresence);
+    brainCircuit.update(elapsed, camera.quaternion, activePillarWeight);
+
     // Subtle rotation of core and orbital rings
     coreGroup.rotation.y = elapsed * 0.065 * motionFactor + dampedPointerX * 0.22;
     coreGroup.rotation.x = Math.sin(elapsed * 0.045) * 0.08 * motionFactor - dampedPointerY * 0.16;
@@ -745,6 +759,7 @@ export function createNeuralCoreScene(
       gimbalGeoB.dispose();
       volumetricRingMeshes.forEach((m) => m.geometry.dispose());
       volumetricRingMaterials.forEach((m) => m.dispose());
+      brainCircuit.dispose();
       envRenderTarget.dispose();
       renderer.dispose();
 
